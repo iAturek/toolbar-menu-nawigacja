@@ -83,6 +83,7 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
     }
+
     @Override
     public boolean onCreateOptionsMenu(android.view.Menu menu) {
         getMenuInflater().inflate(R.menu.menu_main, menu);
@@ -95,27 +96,32 @@ public class MainActivity extends AppCompatActivity {
 
         int id = item.getItemId();
 
-        if (id == R.id.action_clear) {
-            rgSize.clearCheck();
-            cbCheese.setChecked(false);
-            cbHam.setChecked(false);
-            cbMushrooms.setChecked(false);
-            etAddress.setText("");
-
-            Toast.makeText(this, "Formularz wyczyszczony", Toast.LENGTH_SHORT).show();
+        if (id == R.id.action_about) {
+            Intent intent = new Intent(MainActivity.this, AboutActivity.class);
+            startActivity(intent);
             return true;
 
-        } else if (id == R.id.action_share) {
-            Intent intent = new Intent(Intent.ACTION_SEND);
-            intent.setType("text/plain");
-            intent.putExtra(Intent.EXTRA_TEXT, "Zapraszam do zamówienia pizzy!");
+        } else if (id == R.id.action_clear) {
+                rgSize.clearCheck();
+                cbCheese.setChecked(false);
+                cbHam.setChecked(false);
+                cbMushrooms.setChecked(false);
+                etAddress.setText("");
 
-            startActivity(Intent.createChooser(intent, "Udostępnij"));
+                Toast.makeText(this, "Formularz wyczyszczony", Toast.LENGTH_SHORT).show();
+                return true;
 
-            return true;
+            } else if (id == R.id.action_share) {
+                Intent intent = new Intent(Intent.ACTION_SEND);
+                intent.setType("text/plain");
+                intent.putExtra(Intent.EXTRA_TEXT, "Zapraszam do zamówienia pizzy!");
+
+                startActivity(Intent.createChooser(intent, "Udostępnij"));
+
+                return true;
+            }
+
+            return super.onOptionsItemSelected(item);
         }
 
-        return super.onOptionsItemSelected(item);
     }
-
-}
