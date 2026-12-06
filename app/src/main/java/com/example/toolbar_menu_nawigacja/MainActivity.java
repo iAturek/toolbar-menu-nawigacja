@@ -1,101 +1,79 @@
 package com.example.toolbar_menu_nawigacja;
 
-import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.View;
+import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
-import android.widget.Toast;
+import android.widget.RadioGroup;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
-
-import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
 
-    private EditText etName;
-    private View sectionForm, sectionSettings;
+    private RadioGroup rgSize;
+    private CheckBox cbCheese, cbHam, cbMushrooms;
+    private EditText etAddress;
+    private Button btnNext;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        Toolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
+        rgSize = findViewById(R.id.rgSize);
+        cbCheese = findViewById(R.id.cbCheese);
+        cbHam = findViewById(R.id.cbHam);
+        cbMushrooms = findViewById(R.id.cbMushrooms);
+        etAddress = findViewById(R.id.etAddress);
+        btnNext = findViewById(R.id.btnNext);
 
-        etName = findViewById(R.id.etName);
-        sectionForm = findViewById(R.id.sectionForm);
-        sectionSettings = findViewById(R.id.sectionSettings);
+        btnNext.setOnClickListener(v -> {
+            int size = 0;
+            String sizeName = "";
 
-        setUpBottomNavigation();
-    }
+            int selectedSize = rgSize.getCheckedRadioButtonId();
 
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.menu_main, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int id = item.getItemId();
-
-        if (id == R.id.action_share) {
-            share();
-            return true;
-        } else if (id == R.id.action_clear) {
-            clearForm();
-            return true;
-        } else if (id == R.id.action_about) {
-            startActivity(new Intent(this, AboutActivity.class));
-            return true;
-        }
-
-        return super.onOptionsItemSelected(item);
-    }
-
-    private void clearForm() {
-        etName.setText("");
-        Toast.makeText(this, R.string.cleared, Toast.LENGTH_SHORT).show();
-    }
-
-    private void share() {
-        String text = etName.getText().toString().trim();
-
-        if (text.isEmpty()) {
-            Toast.makeText(this, R.string.nothing_to_share, Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        Intent intent = new Intent(Intent.ACTION_SEND);
-        intent.setType("text/plain");
-        intent.putExtra(Intent.EXTRA_TEXT, text);
-
-        try {
-            startActivity(Intent.createChooser(intent, getString(R.string.share_via)));
-        } catch (ActivityNotFoundException e) {
-            Toast.makeText(this, R.string.error_no_app, Toast.LENGTH_SHORT).show();
-        }
-    }
-
-    private void setUpBottomNavigation() {
-        BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
-        bottomNav.setOnItemSelectedListener(item -> {
-            int id = item.getItemId();
-            if (id == R.id.nav_form) {
-                sectionForm.setVisibility(View.VISIBLE);
-                sectionSettings.setVisibility(View.GONE);
-                return true;
-            } else if (id == R.id.nav_settings) {
-                sectionForm.setVisibility(View.GONE);
-                sectionSettings.setVisibility(View.VISIBLE);
-                return true;
+            if (selectedSize == R.id.rbSmall) {
+                size = 20;
+                sizeName = "Mała";
+            } else if (selectedSize == R.id.rbMedium) {
+                size = 27;
+                sizeName = "Średnia";
+            } else if (selectedSize == R.id.rbLarge) {
+                size = 34;
+                sizeName = "Duża";
             }
-            return false;
+
+            int extras = 0;
+            String additions = "";
+
+            if (cbCheese.isChecked()) {
+                extras += 3;
+                additions += "Ser, ";
+            }
+
+            if (cbHam.isChecked()) {
+                extras += 3;
+                additions += "Szynka, ";
+            }
+
+            if (cbMushrooms.isChecked()) {
+                extras += 3;
+                additions += "Pieczarki, ";
+            }
+
+            String address = etAddress.getText().toString();
+
+            int total = size + extras;
+
+            Intent intent = new Intent(MainActivity.this, SummaryActivity.class);
+            intent.putExtra("sizeName", sizeName);
+            intent.putExtra("additions", additions);
+            intent.putExtra("address", address);
+            intent.putExtra("total", total);
+
+            startActivity(intent);
         });
     }
 }
