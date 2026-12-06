@@ -8,6 +8,9 @@ import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.RadioGroup;
 
+import android.view.MenuItem;
+import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
@@ -84,6 +87,35 @@ public class MainActivity extends AppCompatActivity {
     public boolean onCreateOptionsMenu(android.view.Menu menu) {
         getMenuInflater().inflate(R.menu.menu_main, menu);
         return true;
+    }
+
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+
+        int id = item.getItemId();
+
+        if (id == R.id.action_clear) {
+            rgSize.clearCheck();
+            cbCheese.setChecked(false);
+            cbHam.setChecked(false);
+            cbMushrooms.setChecked(false);
+            etAddress.setText("");
+
+            Toast.makeText(this, "Formularz wyczyszczony", Toast.LENGTH_SHORT).show();
+            return true;
+
+        } else if (id == R.id.action_share) {
+            Intent intent = new Intent(Intent.ACTION_SEND);
+            intent.setType("text/plain");
+            intent.putExtra(Intent.EXTRA_TEXT, "Zapraszam do zamówienia pizzy!");
+
+            startActivity(Intent.createChooser(intent, "Udostępnij"));
+
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
     }
 
 }
