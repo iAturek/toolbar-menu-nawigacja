@@ -3,19 +3,19 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
-        android:id="@+id/action_share"
-        android:icon="@drawable/ic_share"
-        android:title="@string/action_share"
-        app:showAsAction="ifRoom" />
+        android:id="@+id/action_about"
+        android:title="O aplikacji"
+        android:icon="@drawable/ic_info" />
 
     <item
         android:id="@+id/action_clear"
-        android:title="@string/action_clear"
-        app:showAsAction="never" />
+        android:title="Wyczyść"
+        android:icon="@drawable/ic_delete" />
 
     <item
-        android:id="@+id/action_about"
-        android:title="@string/action_about"
-        app:showAsAction="never" />
+        android:id="@+id/action_share"
+        android:title="Udostępnij"
+        android:icon="@drawable/ic_share"
+        app:showAsAction="ifRoom" />
 
 </menu>
