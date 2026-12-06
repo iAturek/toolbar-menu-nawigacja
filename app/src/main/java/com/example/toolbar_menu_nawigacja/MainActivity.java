@@ -1,5 +1,6 @@
 package com.example.toolbar_menu_nawigacja;
 
+import androidx.appcompat.widget.Toolbar;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
@@ -20,6 +21,9 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setTitle("Zamówienie pizzy");
 
         rgSize = findViewById(R.id.rgSize);
         cbCheese = findViewById(R.id.cbCheese);

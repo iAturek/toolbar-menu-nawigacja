@@ -1,5 +1,6 @@
 package com.example.toolbar_menu_nawigacja;
 
+import androidx.appcompat.widget.Toolbar;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
@@ -16,6 +17,9 @@ public class SummaryActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_summary);
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setTitle("Podsumowanie");
 
         tvSummary = findViewById(R.id.tvSummary);
         btnEdit = findViewById(R.id.btnEdit);

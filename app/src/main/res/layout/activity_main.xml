@@ -1,99 +1,114 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical">
 
-    <LinearLayout
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorPrimary"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        android:title="Zamówienie pizzy"
+        android:titleTextColor="@android:color/white" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Zamów pizzę"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="20dp" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Wybierz rozmiar:"
-            android:textSize="18sp" />
-
-        <RadioGroup
-            android:id="@+id/rgSize"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <RadioButton
-                android:id="@+id/rbSmall"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Mała - 20 zł" />
-
-            <RadioButton
-                android:id="@+id/rbMedium"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Średnia - 27 zł" />
-
-            <RadioButton
-                android:id="@+id/rbLarge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Duża - 34 zł" />
-
-        </RadioGroup>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Dodatki (po 3 zł):"
-            android:textSize="18sp"
-            android:layout_marginTop="16dp" />
-
-        <CheckBox
-            android:id="@+id/cbCheese"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Ser" />
-
-        <CheckBox
-            android:id="@+id/cbHam"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Szynka" />
-
-        <CheckBox
-            android:id="@+id/cbMushrooms"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Pieczarki" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Adres dostawy:"
-            android:textSize="18sp"
-            android:layout_marginTop="16dp" />
-
-        <EditText
-            android:id="@+id/etAddress"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Wpisz adres"
-            android:inputType="textPostalAddress" />
+            android:orientation="vertical"
+            android:padding="20dp">
 
-        <Button
-            android:id="@+id/btnNext"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="DALEJ"
-            android:layout_marginTop="20dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Zamów pizzę"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="20dp" />
 
-    </LinearLayout>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Wybierz rozmiar:"
+                android:textSize="18sp" />
 
-</ScrollView>
+            <RadioGroup
+                android:id="@+id/rgSize"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <RadioButton
+                    android:id="@+id/rbSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Mała - 20 zł" />
+
+                <RadioButton
+                    android:id="@+id/rbMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Średnia - 27 zł" />
+
+                <RadioButton
+                    android:id="@+id/rbLarge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Duża - 34 zł" />
+
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Dodatki (po 3 zł):"
+                android:textSize="18sp"
+                android:layout_marginTop="16dp" />
+
+            <CheckBox
+                android:id="@+id/cbCheese"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ser" />
+
+            <CheckBox
+                android:id="@+id/cbHam"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Szynka" />
+
+            <CheckBox
+                android:id="@+id/cbMushrooms"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pieczarki" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Adres dostawy:"
+                android:textSize="18sp"
+                android:layout_marginTop="16dp" />
+
+            <EditText
+                android:id="@+id/etAddress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Wpisz adres"
+                android:inputType="textPostalAddress" />
+
+            <Button
+                android:id="@+id/btnNext"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="DALEJ"
+                android:layout_marginTop="20dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>
