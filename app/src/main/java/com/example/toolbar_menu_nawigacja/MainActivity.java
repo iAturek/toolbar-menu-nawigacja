@@ -9,6 +9,8 @@ import android.view.MenuItem;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
+
 public class MainActivity extends AppCompatActivity {
 
     private TextView tvCounter;
@@ -56,6 +58,19 @@ public class MainActivity extends AppCompatActivity {
             } else {
                 Toast.makeText(this, "Licznik nie może być mniejszy od zera", Toast.LENGTH_SHORT).show();
             }
+
+            return true;
+        } if (id == R.id.action_reset) {
+
+            new AlertDialog.Builder(this)
+                    .setTitle("Zerowanie licznika")
+                    .setMessage("Czy na pewno chcesz wyzerować licznik?")
+                    .setPositiveButton("Tak", (dialog, which) -> {
+                        counter = 0;
+                        updateCounter();
+                    })
+                    .setNegativeButton("Anuluj", null)
+                    .show();
 
             return true;
         }
