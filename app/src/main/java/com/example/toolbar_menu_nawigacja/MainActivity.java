@@ -1,4 +1,3 @@
-
 package com.example.toolbar_menu_nawigacja;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -18,6 +17,8 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.CompoundButton;
+
+import androidx.appcompat.app.AlertDialog;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -205,6 +206,31 @@ public class MainActivity extends AppCompatActivity {
             intent.putExtra(Intent.EXTRA_TEXT, getString(R.string.share_message));
 
             startActivity(Intent.createChooser(intent, getString(R.string.share_title)));
+            return true;
+        } else if (id == R.id.action_reset) {
+
+            new AlertDialog.Builder(this)
+                    .setTitle(R.string.reset_title)
+                    .setMessage(R.string.reset_message)
+                    .setPositiveButton(R.string.reset_yes, (dialog, which) -> {
+
+                        switchNotifications.setChecked(false);
+                        switchDarkMode.setChecked(false);
+                        switchSound.setChecked(false);
+                        switchAutoSave.setChecked(false);
+
+                        updateSettingsSummary();
+
+                        Toast.makeText(
+                                this,
+                                R.string.reset_done,
+                                Toast.LENGTH_SHORT
+                        ).show();
+
+                    })
+                    .setNegativeButton(R.string.reset_no, null)
+                    .show();
+
             return true;
         }
 

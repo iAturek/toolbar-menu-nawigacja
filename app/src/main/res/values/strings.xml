@@ -49,4 +49,12 @@
     <string name="settings_enabled_prefix">Włączone opcje:</string>
     <string name="settings_enabled_none">Włączone opcje: brak</string>
 
+    <string name="action_reset">Przywróć domyślne</string>
+
+    <string name="reset_title">Przywrócić ustawienia?</string>
+    <string name="reset_message">Czy na pewno chcesz przywrócić wszystkie ustawienia domyślne?</string>
+    <string name="reset_yes">Przywróć</string>
+    <string name="reset_no">Anuluj</string>
+    <string name="reset_done">Przywrócono ustawienia domyślne</string>
+
 </resources>
