@@ -3,25 +3,20 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
-        android:id="@+id/action_about"
-        android:title="O aplikacji"
-        android:icon="@drawable/ic_info" />
+        android:id="@+id/action_add"
+        android:icon="@drawable/ic_add"
+        android:title="+1"
+        app:showAsAction="always" />
 
     <item
-        android:id="@+id/action_clear"
-        android:title="Wyczyść"
-        android:icon="@drawable/ic_delete" />
-
-    <item
-        android:id="@+id/action_share"
-        android:title="Udostępnij"
-        android:icon="@drawable/ic_share"
-        app:showAsAction="ifRoom" />
+        android:id="@+id/action_remove"
+        android:icon="@drawable/ic_remove"
+        android:title="-1"
+        app:showAsAction="always" />
 
     <item
         android:id="@+id/action_reset"
-        android:title="@string/action_reset"
+        android:title="Zeruj"
         app:showAsAction="never" />
-
 
 </menu>
