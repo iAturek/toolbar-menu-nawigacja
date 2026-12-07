@@ -7,6 +7,7 @@
     <string name="action_about">O aplikacji</string>
 
     <string name="nav_form">Formularz</string>
+    <string name="nav_order">Zamówienie</string>
     <string name="nav_settings">Ustawienia</string>
 
     <string name="label_name">Imię i nazwisko</string>
@@ -19,4 +20,27 @@
     <string name="share_via">Udostępnij przez</string>
     <string name="error_no_app">Brak aplikacji do obsługi tej czynności</string>
     <string name="nothing_to_share">Najpierw wpisz imię</string>
+
+    <string name="title_order">Zamówienie pizzy</string>
+    <string name="title_settings">Ustawienia</string>
+    <string name="settings_placeholder">Tutaj pojawią się ustawienia aplikacji.</string>
+
+    <string name="order_heading">Zamów pizzę</string>
+    <string name="choose_size">Wybierz rozmiar:</string>
+    <string name="size_small">Mała</string>
+    <string name="size_medium">Średnia</string>
+    <string name="size_large">Duża</string>
+    <string name="size_small_price">Mała - 20 zł</string>
+    <string name="size_medium_price">Średnia - 27 zł</string>
+    <string name="size_large_price">Duża - 34 zł</string>
+    <string name="choose_additions">Dodatki (po 3 zł):</string>
+    <string name="addition_cheese">Ser, </string>
+    <string name="addition_ham">Szynka, </string>
+    <string name="addition_mushrooms">Pieczarki, </string>
+    <string name="delivery_address">Adres dostawy:</string>
+    <string name="address_hint">Wpisz adres</string>
+    <string name="next">DALEJ</string>
+    <string name="form_cleared">Formularz wyczyszczony</string>
+    <string name="share_message">Zapraszam do zamówienia pizzy!</string>
+    <string name="share_title">Udostępnij</string>
 </resources>
