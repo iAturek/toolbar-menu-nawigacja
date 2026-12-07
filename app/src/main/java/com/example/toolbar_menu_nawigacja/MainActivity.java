@@ -1,3 +1,4 @@
+
 package com.example.toolbar_menu_nawigacja;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,7 +14,10 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.RadioGroup;
+import android.widget.Switch;
+import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.CompoundButton;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -24,6 +28,13 @@ public class MainActivity extends AppCompatActivity {
 
     private View orderContent;
     private View settingsContent;
+
+    private Switch switchNotifications;
+    private Switch switchDarkMode;
+    private Switch switchSound;
+    private Switch switchAutoSave;
+
+    private TextView tvSettingsSummary;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,6 +54,23 @@ public class MainActivity extends AppCompatActivity {
 
         orderContent = findViewById(R.id.orderContent);
         settingsContent = findViewById(R.id.settingsContent);
+
+        switchNotifications = findViewById(R.id.switchNotifications);
+        switchDarkMode = findViewById(R.id.switchDarkMode);
+        switchSound = findViewById(R.id.switchSound);
+        switchAutoSave = findViewById(R.id.switchAutoSave);
+
+        tvSettingsSummary = findViewById(R.id.tvSettingsSummary);
+
+        CompoundButton.OnCheckedChangeListener settingsListener =
+                (button, isChecked) -> updateSettingsSummary();
+
+        switchNotifications.setOnCheckedChangeListener(settingsListener);
+        switchDarkMode.setOnCheckedChangeListener(settingsListener);
+        switchSound.setOnCheckedChangeListener(settingsListener);
+        switchAutoSave.setOnCheckedChangeListener(settingsListener);
+
+        updateSettingsSummary();
 
         BottomNavigationView bottomNavigation =
                 findViewById(R.id.bottomNavigation);
@@ -112,6 +140,37 @@ public class MainActivity extends AppCompatActivity {
 
             startActivity(intent);
         });
+    }
+
+    private void updateSettingsSummary() {
+
+        String enabled = "";
+
+        if (switchNotifications.isChecked()) {
+            enabled += getString(R.string.setting_notifications) + ", ";
+        }
+
+        if (switchDarkMode.isChecked()) {
+            enabled += getString(R.string.setting_dark) + ", ";
+        }
+
+        if (switchSound.isChecked()) {
+            enabled += getString(R.string.setting_sound) + ", ";
+        }
+
+        if (switchAutoSave.isChecked()) {
+            enabled += getString(R.string.setting_auto_save) + ", ";
+        }
+
+        if (enabled.isEmpty()) {
+            tvSettingsSummary.setText(R.string.settings_enabled_none);
+        } else {
+            enabled = enabled.substring(0, enabled.length() - 2);
+
+            tvSettingsSummary.setText(
+                    getString(R.string.settings_enabled_prefix) + " " + enabled
+            );
+        }
     }
 
     @Override

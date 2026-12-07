@@ -43,4 +43,10 @@
     <string name="form_cleared">Formularz wyczyszczony</string>
     <string name="share_message">Zapraszam do zamówienia pizzy!</string>
     <string name="share_title">Udostępnij</string>
+
+    <string name="setting_sound">Dźwięk</string>
+    <string name="setting_auto_save">Automatyczny zapis</string>
+    <string name="settings_enabled_prefix">Włączone opcje:</string>
+    <string name="settings_enabled_none">Włączone opcje: brak</string>
+
 </resources>
